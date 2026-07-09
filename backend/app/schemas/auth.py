@@ -1,0 +1,31 @@
+from pydantic import BaseModel, EmailStr, Field
+import uuid
+
+
+class UserRegister(BaseModel):
+    username: str = Field(..., min_length=3, max_length=100)
+    email: EmailStr
+    password: str = Field(..., min_length=6)
+
+
+class UserLogin(BaseModel):
+    username: str
+    password: str
+
+
+class UserDisplay(BaseModel):
+    id: uuid.UUID
+    username: str
+    email: str
+
+    class Config:
+        from_attributes = True
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+
+class TokenData(BaseModel):
+    username: str | None = None
